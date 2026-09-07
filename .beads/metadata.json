@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "safari_mcp_server",
+  "project_id": "cc394ba5-eaf8-4d02-bb3e-ed7081ab151b"
+}
