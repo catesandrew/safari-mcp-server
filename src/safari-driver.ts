@@ -103,6 +103,9 @@ export class SafariDriverManager {
 
     try {
       await session.driver.get(url);
+      // shortcut: hooks install after load, so logs emitted during page load are missed; upgrade via CDP-style early injection if needed
+      await this.getConsoleLogs(sessionId);
+      await this.getNetworkLogs(sessionId);
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : String(error);
       throw new Error(`Navigation failed: ${errorMessage}`);
@@ -348,8 +351,9 @@ export class SafariDriverManager {
         boundingRect
       };
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : String(error);
-      throw new Error(`Element inspection failed: ${errorMessage}`);
+      // selenium errors like NoSuchElementError carry an empty message
+      const errorMessage = error instanceof Error ? (error.message || error.name) : String(error);
+      throw new Error(`Element inspection failed: ${errorMessage} (selector: ${selector})`);
     }
   }
 

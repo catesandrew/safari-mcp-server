@@ -225,6 +225,9 @@ export class SafariMCPServer {
 
   private async handleToolCall(name: string, args: Record<string, any>): Promise<Array<{ type: string; text?: string; data?: string; mimeType?: string }>> {
     try {
+      if (name !== 'safari_list_sessions' && (typeof args.sessionId !== 'string' || !args.sessionId)) {
+        throw new Error('sessionId is required and must be a non-empty string');
+      }
       switch (name) {
         case 'safari_start_session':
           return await this.startSession(args);
